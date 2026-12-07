@@ -9,12 +9,32 @@
 </head>
 
 <body>
-  <a-scene background="color: #389DB0" fog="type: exponential; color: #389DB0; density: 0.3">
+  <!-- Cube -->
+  <!-- <a-scene background="color: #389DB0" fog="type: exponential; color: #389DB0; density: 0.1"> -->
+
+  <!-- <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#16F1FF"></a-box> -->
+  <a-scene background="color: #389DB0" fog="type: exponential; color: #389DB0; density: 0.1">
+
+    <a-assets timeout="10000">
+      <a-asset-item id="train-glb" src="%BASE_URL%models/train.glb">
+      </a-asset-item>
+    </a-assets>
+    <a-camera position="0 2 0"></a-camera>
+
+
+
     <a-light type="ambient" color="#FFF" intensity="3.14"></a-light>
-    <!-- Cube de 1 m de côté posé sur le sol (y = 0.5, la moitié de sa hauteur) et éloigné de 4 mètres de la caméra -->
-    <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#6203AB"></a-box>
-    <!-- Sol : 60 m × 60 m, tourné de -90° autour de x pour que sa face visible regarde vers le haut -->
-    <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#072E38"></a-plane>
+
+
+
+
+    <a-entity position="0 0 -4" scale="1 1 1">
+      <a-gltf-model src="#train-glb" position="0 0 0">
+      </a-gltf-model>
+    </a-entity>
+
+    <!-- Floor -->
+    <!-- <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#072E38"></a-plane> -->
   </a-scene>
 </body>
 
