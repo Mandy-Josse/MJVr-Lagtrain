@@ -1,14 +1,21 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TD A-Frame</title>
-    <script type="module" src="/src/main.js"></script>
-  </head>
-  <body>
-    <a-scene>
-      <a-box position="0 1.6 -3" color="#999"></a-box>
-    </a-scene>
-  </body>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TD A-Frame</title>
+  <script type="module" src="/src/main.js"></script>
+</head>
+
+<body>
+  <a-scene background="color: #389DB0" fog="type: exponential; color: #389DB0; density: 0.3">
+    <a-light type="ambient" color="#FFF" intensity="3.14"></a-light>
+    <!-- Cube de 1 m de côté posé sur le sol (y = 0.5, la moitié de sa hauteur) et éloigné de 4 mètres de la caméra -->
+    <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#6203AB"></a-box>
+    <!-- Sol : 60 m × 60 m, tourné de -90° autour de x pour que sa face visible regarde vers le haut -->
+    <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#072E38"></a-plane>
+  </a-scene>
+</body>
+
 </html>
