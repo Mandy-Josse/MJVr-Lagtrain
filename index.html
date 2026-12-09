@@ -17,7 +17,9 @@
 
     <a-assets timeout="10000">
       <audio id="son-drone" src="sounds/drone-a.mp3" preload="auto"></audio>
-      <a-asset-item id="train-glb" scale = "0.5 0.5 0.5" src="%BASE_URL%models/train.glb"></a-asset-item>
+      <a-asset-item id="train-glb" src="%BASE_URL%models/train.glb"></a-asset-item>
+      <a-asset-item id="trainstation-glb" src="%BASE_URL%models/TrainStation.glb"></a-asset-item>
+
     </a-assets>
 
     <a-entity
@@ -31,10 +33,12 @@
 
 
 
+    <a-entity position="0 0 0" scale="1 1 1">
+      <a-gltf-model src="#train-glb" position="0 0 0"></a-gltf-model> 
+    </a-entity>
 
-    <a-entity position="0 0 -4" scale="1 1 1">
-      <a-gltf-model src="#train-glb" position="0 0 0">
-      </a-gltf-model>
+    <a-entity position="0 0 0" scale="1 1 1">
+      <a-gltf-model src="#trainstation-glb" position="0 0 0"></a-gltf-model>
     </a-entity>
 
     <!-- Floor -->
