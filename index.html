@@ -9,53 +9,66 @@
 </head>
 
 <body>
+
+  <!-- ENTRY SCREEN -->
   <div id="ecran-entree">
     <p>METTEZ UN CASQUE AUDIO</p>
     <button id="btn-entrer">ENTRER DANS LE LIEU</button>
   </div>
 
 
-  <!-- Cube -->  <!-- <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#16F1FF"></a-box> -->
-
-  <!-- <a-scene background="color: #389DB0" fog="type: exponential; color: #389DB0; density: 0.1"> -->
   <a-scene background="color: #389DB0" fog="type: exponential; color: #389DB0; density: 0.05">
-
+    <!-- ASSETS PRELOAD -->
     <a-assets timeout="10000">
       <audio id="lagtrainchime" src="sounds/LagTrain-Chime.mp3" preload="auto"></audio>
       <a-asset-item id="train-glb" src="%BASE_URL%models/train.glb"></a-asset-item>
       <a-asset-item id="trainstation-glb" src="%BASE_URL%models/TrainStation.glb"></a-asset-item>
-
     </a-assets>
 
+
+    <!-- CAM -->
     <a-entity position="0 0 5">
-      <a-camera
-        position="0 1.6 0"
-        look-controls
-      ></a-camera>
+      <a-camera position="0 1.6 0" look-controls></a-camera>
     </a-entity>
-      
 
-    <a-entity
-      id="ambiance"
-      sound="src: #lagtrainchime; autoplay: true; loop: true; volume: 1.5; refDistance: 10; rolloffFactor: 1.5"
-    ></a-entity>
+    <!-- AMBIANCE -->
+    <a-entity id="ambiance"
+      sound="src: #lagtrainchime; autoplay: true; loop: true; volume: 1.5; refDistance: 10; rolloffFactor: 1.5"></a-entity>
 
-
+    <!-- LIGHTS -->
     <a-light type="ambient" color="#FFF" intensity="3.14"></a-light>
+
+    <a-light type="spot" color="5cfdfe" intensity="5" angle="50" penumbra="0.150" position="-6.04 8.378 -2.891"
+      rotation="0 180 0"></a-light>
+    <a-light type="spot" color="5cfdfe" intensity="5" angle="50" penumbra="0.150" position="13.718 8.378 -2.891"
+      rotation="0 180 0"></a-light>
 
 
 
     <a-entity position="0 0 0" scale="1 1 1">
-      <a-gltf-model src="#train-glb" position="0 0 0"></a-gltf-model> 
+      <a-gltf-model src="#train-glb" position="0 0 0"></a-gltf-model>
     </a-entity>
 
     <a-entity position="0 0 0" scale="1 1 1">
       <a-gltf-model src="#trainstation-glb" position="0 0 0"></a-gltf-model>
     </a-entity>
 
-    <!-- Floor -->
-    <!-- <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#072E38"></a-plane> -->
+
   </a-scene>
 </body>
 
 </html>
+
+
+
+
+
+
+
+
+<!-- Floor -->
+<!-- <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#072E38"></a-plane> -->
+
+<!-- Cube --> <!-- <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#16F1FF"></a-box> -->
+
+<!-- <a-scene background="color: #389DB0" fog="type: exponential; color: #389DB0; density: 0.1"> -->
