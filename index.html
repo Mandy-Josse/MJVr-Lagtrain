@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 
@@ -16,8 +17,9 @@
     <button id="btn-entrer">ENTRER DANS LE LIEU</button>
   </div>
 
+  <a-scene background="color: #389DB0"
+    fog="type: exponential; color: #389DB0; density: 0.05">
 
-  <a-scene background="color: #389DB0" fog="type: exponential; color: #389DB0; density: 0.05">
     <!-- ASSETS PRELOAD -->
     <a-assets timeout="10000">
       <audio id="lagtrainchime" src="sounds/LagTrain-Chime.mp3" preload="auto"></audio>
@@ -25,50 +27,91 @@
       <a-asset-item id="trainstation-glb" src="%BASE_URL%models/TrainStation.glb"></a-asset-item>
     </a-assets>
 
-
     <!-- CAM -->
-    <a-entity position="0 0 5">
-      <a-camera position="0 1.6 0" look-controls></a-camera>
+    <a-entity id="rig" position="0 0 5">
+      <a-entity id="tete" camera look-controls wasd-controls position="0 1.6 0">
+
+        <!-- RETICULE -->
+        <a-entity
+          id="reticule"
+          cursor="fuse: true; fuseTimeout: 1500"
+          raycaster="objects: .cible; far: 8"
+          position="0 0 -1"
+          geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
+          material="shader: flat; color: #ffffff"
+
+          animation__attente="
+            property: scale;
+            from: 1 1 1;
+            to: 0.3 0.3 0.3;
+            dur: 1500;
+            easing: linear;
+            startEvents: fusing;
+            pauseEvents: mouseleave"        
+            
+            
+            animation__reset="
+            property: scale;
+            to: 1 1 1;
+            dur: 400;
+            startEvents: mouseleave;
+            pauseEvents: fusing">
+        </a-entity>
+
+      </a-entity>
     </a-entity>
 
     <!-- AMBIANCE -->
     <a-entity id="ambiance"
-      sound="src: #lagtrainchime; autoplay: true; loop: true; volume: 1.5; refDistance: 10; rolloffFactor: 1.5"></a-entity>
+      sound="src: #lagtrainchime; autoplay: true; loop: true; volume: 1.5; refDistance: 10; rolloffFactor: 1.5">
+    </a-entity>
 
     <!-- LIGHTS -->
-    <a-light type="ambient" color="#FFF" intensity="3.14"></a-light>
+    <a-light type="ambient" color="#FFF" intensity="1"></a-light>
 
-    <a-light type="spot" color="5cfdfe" intensity="5" angle="50" penumbra="0.150" position="-6.04 8.378 -2.891"
-      rotation="0 180 0"></a-light>
-    <a-light type="spot" color="5cfdfe" intensity="5" angle="50" penumbra="0.150" position="13.718 8.378 -2.891"
-      rotation="0 180 0"></a-light>
+    <a-light type="spot" color="#389DB0" intensity="5"
+      angle="50" penumbra="0.150"
+      position="-6.04 8.378 -2.891"
+      rotation="0 180 0"
+      animation="property: light.intensity; from: 2; to: 8; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine">
+    </a-light>
 
+    <a-light type="spot" color="#389DB0" intensity="5"
+      angle="50" penumbra="0.150"
+      position="13.718 8.378 -2.891"
+      rotation="0 180 0"
+      animation="property: light.intensity; from: 2; to: 8; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine">
+    </a-light>
 
+    <!-- TRAIN -->
+    <a-entity id="train"
+      position="0 0 0"
+      scale="1 1 1"
+      animation__depart="
+        property: position;
+        to: 100 0 0;
+        dur: 8000;
+        easing: linear;
+        startEvents: departTrain;
+        autoplay: false">
 
-    <a-entity position="0 0 0" scale="1 1 1">
-      <a-gltf-model src="#train-glb" position="0 0 0"></a-gltf-model>
+      <a-gltf-model
+        src="#train-glb"
+        position="0 0 0"
+        class="cible">
+      </a-gltf-model>
+
     </a-entity>
 
+    <!-- TRAIN STATION -->
     <a-entity position="0 0 0" scale="1 1 1">
-      <a-gltf-model src="#trainstation-glb" position="0 0 0"></a-gltf-model>
+      <a-gltf-model
+        src="#trainstation-glb"
+        position="0 0 0">
+      </a-gltf-model>
     </a-entity>
-
 
   </a-scene>
+
 </body>
-
 </html>
-
-
-
-
-
-
-
-
-<!-- Floor -->
-<!-- <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#072E38"></a-plane> -->
-
-<!-- Cube --> <!-- <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#16F1FF"></a-box> -->
-
-<!-- <a-scene background="color: #389DB0" fog="type: exponential; color: #389DB0; density: 0.1"> -->

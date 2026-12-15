@@ -1,33 +1,47 @@
-// src/main.js
-import AFRAME from "aframe";
-import "./style.css";
 
-const THREE = AFRAME.THREE; // à utiliser dans vos composants
-const train = document.querySelector('#train');
+import 'aframe';
 
-window.addEventListener("DOMContentLoaded", () => {
-  const ecran = document.getElementById("ecran-entree");
-  const bouton = document.getElementById("btn-entrer");
+document.addEventListener("DOMContentLoaded", () => {
 
-  bouton.addEventListener("click", () => {
-    // 1. Masquer l'écran d'accueil
-    ecran.style.opacity = "0";
-    setTimeout(() => ecran.remove(), 1000);
+  const scene = document.querySelector("a-scene");
 
-    // 2. Réveiller le contexte audio et lancer les sons en autoplay
-    const scene = document.querySelector("a-scene");
-    if (
-      scene.audioListener &&
-      scene.audioListener.context.state === "suspended"
-    ) {
-      scene.audioListener.context.resume();
-    }
+  scene.addEventListener("loaded", () => {
 
-    document.querySelectorAll("[sound]").forEach((el) => {
-      const comp = el.components.sound;
-      if (comp && comp.data.autoplay && !comp.isPlaying) {
-        comp.playSound();
+    const reticule = document.querySelector("#reticule");
+    const train = document.querySelector("#train");
+
+    let timer = null;
+    let trainTriggered = false;
+
+    reticule.addEventListener("raycaster-intersection", (event) => {
+
+      const intersections = event.detail.els;
+
+      const lookingAtTrain = intersections.some(el =>
+        el.classList.contains("cible")
+      );
+
+      if (lookingAtTrain && !timer && !trainTriggered) {
+
+        timer = setTimeout(() => {
+
+          trainTriggered = true;
+          train.emit("departTrain");
+          timer = null;
+
+        }, 1500);
+
       }
+
     });
+
+    reticule.addEventListener("raycaster-intersection-cleared", () => {
+
+      clearTimeout(timer);
+      timer = null;
+
+    });
+
   });
+
 });
