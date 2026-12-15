@@ -28,7 +28,7 @@
     </a-assets>
 
     <!-- CAMERA -->
-    <a-entity id="rig" position="0 1.6 5">
+    <a-entity id="rig" position="0 0.8 5">
       <a-entity id="tete" camera look-controls wasd-controls position="0 0 0">
 
         <!-- RETICULE -->
@@ -94,6 +94,16 @@
         startEvents: departTrain;
         autoplay: false"
 
+        
+      animation__backwards="
+        property: position;
+        to: 20 0 0;
+        dur: 4000;
+        easing: linear;
+        startEvents: departTrainReverse;
+        autoplay: false"
+        
+
       animation__shake="
         property: rotation;
         to: 0 0 3;
@@ -103,21 +113,15 @@
         startEvents: shakeTrain;
         autoplay: false"
 
-      animation__backwards="
+      
+      animation__lag="
         property: position;
-        to: -20 0 0;
-        dur: 4000;
+        to: 0 0 0;
+        dur: 120;
         easing: linear;
-        startEvents: departTrainReverse;
+        startEvents: lagStep;
         autoplay: false"
-
-      animation__flyoff="
-        property: position;
-        to: 200 50 0;
-        dur: 4000;
-        easing: linear;
-        startEvents: flyoff;
-        autoplay: false">
+        >
 
       <a-gltf-model
         src="#train-glb"
