@@ -28,7 +28,7 @@
     </a-assets>
 
     <!-- CAMERA -->
-    <a-entity id="rig" position="0 1.6 5" rotation="0 180 0" >
+    <a-entity id="rig" position="0 1.4 5" rotation="0 180 0" >
       <a-entity
         id="tete"
         camera
@@ -87,7 +87,7 @@
 
     <!-- TRAIN -->
     <a-entity id="train"
-      position="0 0 0"
+      position="0 0 0" scale="1 1 1"
 
       animation__depart="
         property: position;
@@ -134,10 +134,9 @@
     </a-entity>
 
     <!-- TRAIN STATION -->
-    <a-entity position="0 0 0">
+    <a-entity position="0 0 0" scale="1 1 1">
       <a-gltf-model
-        src="#trainstation-glb"
-        position="0 0 0">
+        src="#trainstation-glb">
       </a-gltf-model>
     </a-entity>
 
