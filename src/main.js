@@ -7,38 +7,77 @@ document.addEventListener("DOMContentLoaded", () => {
 
   scene.addEventListener("loaded", () => {
 
-    const reticule = document.querySelector("#reticule");
     const train = document.querySelector("#train");
+    const trainModel = train.querySelector(".cible");
 
-    let timer = null;
     let trainTriggered = false;
+    let currentStep = 0;
 
-    reticule.addEventListener("raycaster-intersection", (event) => {
+    // ---------------------
+    // ANIMATION SEQUENCE CONFIGURATION
+    // ---------------------
+    const sequence = [
+      {
+        id: "depart",
+        event: "departTrain"
+      },
+      {
+        id: "backwards",
+        event: "departTrainReverse"
+      },
+      {
+        id: "shake",
+        event: "shakeTrain"
+      },
+      {
+        id: "flyoff",
+        event: "flyoff"
+      },
+    ];
 
-      const intersections = event.detail.els;
 
-      const lookingAtTrain = intersections.some(el =>
-        el.classList.contains("cible")
-      );
+    // ---------------------
+    // SEQUENCE PLAYER
+    // ---------------------
 
-      if (lookingAtTrain && !timer && !trainTriggered) {
-
-        timer = setTimeout(() => {
-
-          trainTriggered = true;
-          train.emit("departTrain");
-          timer = null;
-
-        }, 1500);
-
+    function playNextAnimation() {
+      if (currentStep >= sequence.length) {
+        console.log("Sequence finished!");
+        return;
       }
+      const step = sequence[currentStep];
+      console.log("Starting animation:", step.id);
+      train.emit(step.event, null, false);
+
+    }
+
+
+    // ---------------------
+    // AUTOMATIC COMPLETION LISTENERS
+    // ---------------------
+    sequence.forEach((step, index) => {
+
+      train.addEventListener(
+        `animationcomplete__${step.id}`,
+        () => {
+          // Ignore events from animations that aren't the current step
+          if (currentStep !== index) return;
+          currentStep++;
+          playNextAnimation();
+        }
+      );
 
     });
 
-    reticule.addEventListener("raycaster-intersection-cleared", () => {
 
-      clearTimeout(timer);
-      timer = null;
+    // ---------------------
+    // GAZE INTERACTION
+    // ---------------------
+
+    trainModel.addEventListener("click", () => {
+      if (trainTriggered) return;
+      trainTriggered = true;
+      playNextAnimation();
 
     });
 

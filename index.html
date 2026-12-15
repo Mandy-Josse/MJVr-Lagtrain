@@ -27,7 +27,7 @@
       <a-asset-item id="trainstation-glb" src="%BASE_URL%models/TrainStation.glb"></a-asset-item>
     </a-assets>
 
-    <!-- CAM -->
+    <!-- CAMERA -->
     <a-entity id="rig" position="0 0 5">
       <a-entity id="tete" camera look-controls wasd-controls position="0 1.6 0">
 
@@ -47,10 +47,9 @@
             dur: 1500;
             easing: linear;
             startEvents: fusing;
-            pauseEvents: mouseleave"        
-            
-            
-            animation__reset="
+            pauseEvents: mouseleave"
+
+          animation__reset="
             property: scale;
             to: 1 1 1;
             dur: 400;
@@ -86,18 +85,42 @@
     <!-- TRAIN -->
     <a-entity id="train"
       position="0 0 0"
-      scale="1 1 1"
+
       animation__depart="
         property: position;
         to: 100 0 0;
         dur: 8000;
         easing: linear;
         startEvents: departTrain;
+        autoplay: false"
+
+      animation__shake="
+        property: rotation;
+        to: 0 0 3;
+        dur: 100;
+        dir: alternate;
+        loop: 6;
+        startEvents: shakeTrain;
+        autoplay: false"
+
+      animation__backwards="
+        property: position;
+        to: -20 0 0;
+        dur: 4000;
+        easing: linear;
+        startEvents: departTrainReverse;
+        autoplay: false"
+
+      animation__flyoff="
+        property: position;
+        to: 200 50 0;
+        dur: 4000;
+        easing: linear;
+        startEvents: flyoff;
         autoplay: false">
 
       <a-gltf-model
         src="#train-glb"
-        position="0 0 0"
         class="cible">
       </a-gltf-model>
 
