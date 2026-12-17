@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // LAG CONFIGURATION
     // ---------------------
 
-    const lagOffsets = [2, 4, 7, 11, 16, 22];
+    const lagOffsets = [2, 4, 7, 11, 16, 22, 15, 10, -10, -20, -100 , -50, 50, -20, 70];
     let lagIndex = 0;
 
     function playLagStep() {
