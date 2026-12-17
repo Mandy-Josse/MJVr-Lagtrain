@@ -57,17 +57,65 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentStep = 0;
 
     // ---------------------
+    // ENVIRONMENT GLITCH
+    // ---------------------
+    function activateRedFog() {
+
+      scene.setAttribute("animation__fog", {
+        property: "fog.color",
+        from: "#389DB0",
+        to: "#8B0000",
+        dur: 2000,
+        easing: "easeInOutSine"
+      });
+
+      scene.setAttribute("animation__redfog", {
+        property: "background.color",
+        to: "#8B0000",
+        dur: 2000,
+        easing: "easeInOutSine"
+      });
+
+    }
+
+    function restoreBlueFog() {
+
+      scene.setAttribute("fog", {
+        type: "exponential",
+        color: "#389DB0",
+        density: 0.05
+      });
+
+      scene.setAttribute("animation__redfog", {
+        property: "background.color",
+        to: "#389DB0",
+        dur: 1500,
+        easing: "easeInOutSine"
+      });
+
+    }
+
+    // ---------------------
     // LAG CONFIGURATION
     // ---------------------
 
-    const lagOffsets = [2, 4, 7, 11, 16, 22, 15, 10, -10, -20, -100 , -50, 50, -20, 70];
+    const lagOffsets = [
+      2, 4, 7, 11, 16, 22, 15, 10,
+      -10, -20, -100, -50, 50, -20, 100, -100, 100, 10, 10, -10,10, -10,-10,-10, 10, -50,-50 ,-50 
+    ];
+
     let lagIndex = 0;
+    let lagPlaying = false;
 
     function playLagStep() {
+
+      if (!lagPlaying) return;
 
       if (lagIndex >= lagOffsets.length) {
 
         console.log("Lag sequence finished!");
+
+        lagPlaying = false;
 
         train.emit("lagFinished", null, false);
 
@@ -84,7 +132,12 @@ document.addEventListener("DOMContentLoaded", () => {
         `${nextX} ${position.y} ${position.z}`
       );
 
-      console.log("Glitch step:", lagIndex + 1);
+      console.log(
+        "Glitch step:",
+        lagIndex + 1,
+        "Offset:",
+        lagOffsets[lagIndex]
+      );
 
       train.emit("lagStep", null, false);
     }
@@ -94,6 +147,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // ---------------------
 
     train.addEventListener("animationcomplete__lag", () => {
+
+      if (!lagPlaying) return;
 
       lagIndex++;
 
@@ -116,7 +171,6 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         id: "lag",
-        event: "lagStep",
         custom: true
       }
     ];
@@ -137,6 +191,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (step.custom) {
 
         lagIndex = 0;
+        lagPlaying = true;
+
+        activateRedFog();
+
         playLagStep();
 
       } else {
@@ -144,6 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
         train.emit(step.event, null, false);
 
       }
+
     }
 
     // ---------------------
