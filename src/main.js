@@ -4,6 +4,49 @@ import 'aframe';
 document.addEventListener("DOMContentLoaded", () => {
 
   const scene = document.querySelector("a-scene");
+  const ecran = document.querySelector("#ecran-entree");
+  const bouton = document.querySelector("#btn-entrer");
+
+  let gameStarted = false;
+
+  // ---------------------
+  // ENTRY SCREEN
+  // ---------------------
+
+  bouton.addEventListener("click", async () => {
+
+    if (gameStarted) return;
+
+    gameStarted = true;
+    bouton.disabled = true;
+
+    // Unlock audio
+    const audioContext = AFRAME.audioContext;
+
+    if (audioContext && audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+
+    // Fade out entry screen
+    ecran.style.transition = "opacity 1s ease";
+    ecran.style.opacity = "0";
+
+    setTimeout(() => {
+      ecran.remove();
+    }, 1000);
+
+    // Start ambient audio
+    const ambiance = document.querySelector("#ambiance");
+
+    if (ambiance && ambiance.components.sound) {
+      ambiance.components.sound.playSound();
+    }
+
+  });
+
+  // ---------------------
+  // MAIN SCENE
+  // ---------------------
 
   scene.addEventListener("loaded", () => {
 
@@ -23,10 +66,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function playLagStep() {
 
       if (lagIndex >= lagOffsets.length) {
+
         console.log("Lag sequence finished!");
 
-        // Tell the main sequence that the entire lag effect is done
         train.emit("lagFinished", null, false);
+
         return;
       }
 
@@ -45,7 +89,10 @@ document.addEventListener("DOMContentLoaded", () => {
       train.emit("lagStep", null, false);
     }
 
-    // Each individual glitch movement completes here
+    // ---------------------
+    // LAG COMPLETION
+    // ---------------------
+
     train.addEventListener("animationcomplete__lag", () => {
 
       lagIndex++;
@@ -67,10 +114,6 @@ document.addEventListener("DOMContentLoaded", () => {
         id: "backwards",
         event: "departTrainReverse"
       },
-      // {
-      //   id: "shake",
-      //   event: "shakeTrain"
-      // },
       {
         id: "lag",
         event: "lagStep",
@@ -81,7 +124,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function playNextAnimation() {
 
       if (currentStep >= sequence.length) {
+
         console.log("Sequence finished!");
+
         return;
       }
 
@@ -90,10 +135,14 @@ document.addEventListener("DOMContentLoaded", () => {
       console.log("Starting animation:", step.id);
 
       if (step.custom) {
+
         lagIndex = 0;
         playLagStep();
+
       } else {
+
         train.emit(step.event, null, false);
+
       }
     }
 
@@ -104,11 +153,13 @@ document.addEventListener("DOMContentLoaded", () => {
     sequence.forEach((step, index) => {
 
       if (step.custom) {
+
         train.addEventListener("lagFinished", () => {
 
           if (currentStep !== index) return;
 
           currentStep++;
+
           playNextAnimation();
 
         });
@@ -123,6 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (currentStep !== index) return;
 
           currentStep++;
+
           playNextAnimation();
 
         }
@@ -136,9 +188,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     trainModel.addEventListener("click", () => {
 
-      if (trainTriggered) return;
+      if (!gameStarted || trainTriggered) return;
 
       trainTriggered = true;
+
       playNextAnimation();
 
     });

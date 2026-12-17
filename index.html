@@ -6,7 +6,46 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TD A-Frame</title>
+
   <script type="module" src="/src/main.js"></script>
+
+  <style>
+    #ecran-entree {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+
+      background: #389DB0;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    #ecran-entree p {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    #btn-entrer {
+      padding: 18px 35px;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    #btn-entrer:hover {
+      background: white;
+      color: #389DB0;
+    }
+  </style>
 </head>
 
 <body>
@@ -17,24 +56,43 @@
     <button id="btn-entrer">ENTRER DANS LE LIEU</button>
   </div>
 
-  <a-scene background="color: #389DB0"
+  <a-scene
+    background="color: #389DB0"
     fog="type: exponential; color: #389DB0; density: 0.05">
 
     <!-- ASSETS PRELOAD -->
     <a-assets timeout="10000">
-      <audio id="lagtrainchime" src="sounds/LagTrain-Chime.mp3" preload="auto"></audio>
-      <a-asset-item id="train-glb" src="%BASE_URL%models/train.glb"></a-asset-item>
-      <a-asset-item id="trainstation-glb" src="%BASE_URL%models/TrainStation.glb"></a-asset-item>
+      <audio
+        id="lagtrainchime"
+        src="sounds/LagTrain-Chime.mp3"
+        preload="auto">
+      </audio>
+
+      <a-asset-item
+        id="train-glb"
+        src="%BASE_URL%models/train.glb">
+      </a-asset-item>
+
+      <a-asset-item
+        id="trainstation-glb"
+        src="%BASE_URL%models/TrainStation.glb">
+      </a-asset-item>
     </a-assets>
 
     <!-- CAMERA -->
-    <a-entity id="rig" position="0 1 5" rotation="0 180 0" scale="1 1 1" >
+    <a-entity
+      id="rig"
+      position="0 1 5"
+      rotation="0 180 0"
+      scale="1 1 1">
+
       <a-entity
         id="tete"
         camera
         look-controls
         wasd-controls
         position="0 0 0">
+
         <!-- RETICULE -->
         <a-entity
           id="reticule"
@@ -60,44 +118,79 @@
             startEvents: mouseleave;
             pauseEvents: fusing">
         </a-entity>
+
       </a-entity>
     </a-entity>
 
     <!-- AMBIANCE -->
-    <a-entity id="ambiance"
-      sound="src: #lagtrainchime; autoplay: true; loop: true; volume: 1.5; refDistance: 10; rolloffFactor: 1.5">
+    <a-entity
+      id="ambiance"
+      sound="
+        src: #lagtrainchime;
+        autoplay: false;
+        loop: false;
+        volume: 1.5;
+        refDistance: 10;
+        rolloffFactor: 1.5">
     </a-entity>
 
     <!-- LIGHTS -->
-    <a-light type="ambient" color="#FFF" intensity="1"></a-light>
-
-    <a-light type="spot" color="#389DB0" intensity="5"
-      angle="50" penumbra="0.150"
-      position="-6.04 8.378 -2.891"
-      rotation="0 180 0"
-      animation="property: light.intensity; from: 2; to: 8; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine">
+    <a-light
+      type="ambient"
+      color="#FFF"
+      intensity="1">
     </a-light>
 
-    <a-light type="spot" color="#389DB0" intensity="5"
-      angle="50" penumbra="0.150"
+    <a-light
+      type="spot"
+      color="#389DB0"
+      intensity="5"
+      angle="50"
+      penumbra="0.150"
+      position="-6.04 8.378 -2.891"
+      rotation="0 180 0"
+      animation="
+        property: light.intensity;
+        from: 2;
+        to: 8;
+        dir: alternate;
+        loop: true;
+        dur: 1500;
+        easing: easeInOutSine">
+    </a-light>
+
+    <a-light
+      type="spot"
+      color="#389DB0"
+      intensity="5"
+      angle="50"
+      penumbra="0.150"
       position="13.718 8.378 -2.891"
       rotation="0 180 0"
-      animation="property: light.intensity; from: 2; to: 8; dir: alternate; loop: true; dur: 1500; easing: easeInOutSine">
+      animation="
+        property: light.intensity;
+        from: 2;
+        to: 8;
+        dir: alternate;
+        loop: true;
+        dur: 1500;
+        easing: easeInOutSine">
     </a-light>
 
     <!-- TRAIN -->
-    <a-entity id="train"
-      position="0 0 0" scale="1 1 1"
+    <a-entity
+      id="train"
+      position="0 0 0"
+      scale="1 1 1"
 
       animation__depart="
         property: position;
         to: 100 0 0;
-        dur: 8000;
+        dur: 2000;
         easing: linear;
         startEvents: departTrain;
         autoplay: false"
 
-        
       animation__backwards="
         property: position;
         to: 20 0 0;
@@ -105,7 +198,6 @@
         easing: linear;
         startEvents: departTrainReverse;
         autoplay: false"
-        
 
       animation__shake="
         property: rotation;
@@ -116,15 +208,13 @@
         startEvents: shakeTrain;
         autoplay: false"
 
-      
       animation__lag="
         property: position;
         to: 0 0 0;
         dur: 120;
         easing: linear;
         startEvents: lagStep;
-        autoplay: false"
-        >
+        autoplay: false">
 
       <a-gltf-model
         src="#train-glb"
@@ -135,8 +225,7 @@
 
     <!-- TRAIN STATION -->
     <a-entity position="0 0 0" scale="1 1 1">
-      <a-gltf-model
-        src="#trainstation-glb">
+      <a-gltf-model src="#trainstation-glb">
       </a-gltf-model>
     </a-entity>
 
@@ -144,5 +233,3 @@
 
 </body>
 </html>
-
-<!--  -->
