@@ -250,8 +250,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         lagPlaying = false;
 
-        // Restore the environment and models
-        restoreBlueFog();
+        // // Restore the environment and models
+        // restoreBlueFog();
 
         train.emit("lagFinished", null, false);
 
